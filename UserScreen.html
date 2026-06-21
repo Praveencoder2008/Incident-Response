@@ -1,0 +1,353 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Incident Response Automation Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(2,12,27,0.92), rgba(2,12,27,0.95)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1974&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:100%;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:20px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#00f7ff;
+    text-shadow:0px 0px 12px rgba(0,247,255,0.5);
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    transition:0.4s;
+    position:relative;
+}
+
+.menu a:hover{
+    color:#00f7ff;
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00f7ff;
+    left:0;
+    bottom:-6px;
+    transition:0.4s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    padding:50px 70px;
+}
+
+.dashboard-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.dashboard-title h1{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.dashboard-title h1 span{
+    color:#00f7ff;
+}
+
+.dashboard-title p{
+    color:#cbd5e1;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(15px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0px 0px 20px rgba(0,247,255,0.25);
+    border:1px solid rgba(0,247,255,0.3);
+}
+
+.card h2{
+    color:#00f7ff;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#d1d5db;
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* RESULT SECTION */
+
+.result-container{
+    width:100%;
+    background:rgba(255,255,255,0.06);
+    border-radius:25px;
+    padding:40px;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+}
+
+.result-container h2{
+    text-align:center;
+    color:#00f7ff;
+    margin-bottom:25px;
+    font-size:36px;
+}
+
+.result-text{
+    text-align:center;
+    font-size:17px;
+    line-height:1.9;
+    color:#ffffff;
+    margin-bottom:30px;
+}
+
+.chart-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:auto;
+}
+
+.chart-container img{
+    width:100%;
+    max-width:850px;
+    border-radius:20px;
+    border:2px solid rgba(0,247,255,0.2);
+    box-shadow:0px 0px 25px rgba(0,247,255,0.2);
+    background:white;
+    padding:15px;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:40px 20px;
+    }
+
+    .dashboard-title h1{
+        font-size:38px;
+    }
+
+    .result-container{
+        padding:25px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Incident Response Automation
+        </div>
+
+        <div class="menu">
+
+            <a href="{% url 'DetectionAnalysis' %}">
+                Detection Analysis
+            </a>
+
+            <a href="{% url 'AlertAnalysis' %}">
+                Alert Analysis
+            </a>
+
+            <a href="{% url 'index' %}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SECTION -->
+
+    <div class="hero">
+
+        <!-- TITLE -->
+
+        <div class="dashboard-title">
+
+            <h1>
+                Cyber Security <span>Analytics Dashboard</span>
+            </h1>
+
+            <p>
+                Monitor cyber threats, analyze incident alerts, and visualize
+                security analytics with intelligent automation and advanced
+                incident response technologies.
+            </p>
+
+        </div>
+
+        <!-- INFO CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Threat Detection</h2>
+
+                <p>
+                    Identify suspicious activities and detect cyber attacks
+                    in real-time using advanced monitoring systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Alert Monitoring</h2>
+
+                <p>
+                    Analyze critical security alerts and prioritize incidents
+                    with automated intelligence-based detection.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Incident Response</h2>
+
+                <p>
+                    Automate response operations and improve security handling
+                    with advanced cyber defense mechanisms.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- RESULT SECTION -->
+
+        <div class="result-container">
+
+            <h2>Security Analysis Report</h2>
+
+            <div class="result-text">
+                {{ data|safe }}
+            </div>
+
+            <div class="chart-container">
+
+                <img src="data:image/png;base64,{{ img }}" alt="Security Analysis Chart">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        © 2026 Incident Response Automation System | Cyber Security Dashboard
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incident Response Automation</title>
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(2,12,27,0.88), rgba(2,12,27,0.92)),
+    url("https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1974&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    overflow-x:hidden;
+}
+
+.container{
+    width:100%;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:22px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    color:#00f7ff;
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-shadow:0px 0px 15px rgba(0,247,255,0.6);
+}
+
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    transition:0.4s;
+    position:relative;
+}
+
+.menu a:hover{
+    color:#00f7ff;
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-6px;
+    background:#00f7ff;
+    transition:0.4s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    width:100%;
+    min-height:88vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 80px;
+    gap:50px;
+}
+
+.left-section{
+    width:55%;
+    color:white;
+}
+
+.left-section h1{
+    font-size:70px;
+    line-height:1.2;
+    margin-bottom:25px;
+    color:#ffffff;
+}
+
+.left-section h1 span{
+    color:#00f7ff;
+}
+
+.left-section p{
+    font-size:19px;
+    color:#cbd5e1;
+    line-height:1.9;
+    margin-bottom:35px;
+}
+
+.cyber-box{
+    display:flex;
+    gap:20px;
+    margin-top:35px;
+}
+
+.box{
+    background:rgba(255,255,255,0.06);
+    padding:20px;
+    border-radius:18px;
+    border:1px solid rgba(0,247,255,0.2);
+    backdrop-filter:blur(10px);
+    width:180px;
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+    box-shadow:0px 0px 20px rgba(0,247,255,0.3);
+}
+
+.box h3{
+    color:#00f7ff;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.box p{
+    font-size:14px;
+    line-height:1.6;
+    margin:0;
+}
+
+/* FORM SECTION */
+
+.right-section{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-container{
+    width:100%;
+    max-width:450px;
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:45px;
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    box-shadow:0px 0px 30px rgba(0,0,0,0.35);
+}
+
+.form-container h2{
+    text-align:center;
+    color:#00f7ff;
+    font-size:35px;
+    margin-bottom:35px;
+}
+
+.message{
+    text-align:center;
+    color:#00ff95;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+    color:white;
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px 18px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+    transition:0.4s;
+}
+
+.input-group input:focus{
+    border:1px solid #00f7ff;
+    box-shadow:0px 0px 15px rgba(0,247,255,0.35);
+}
+
+.input-group input::placeholder{
+    color:#b6c2d1;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00f7ff,#007cf0);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+    margin-top:10px;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0px 0px 20px rgba(0,247,255,0.5);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .left-section,
+    .right-section{
+        width:100%;
+    }
+
+    .cyber-box{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .left-section h1{
+        font-size:52px;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        padding:20px;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero{
+        padding:40px 20px;
+    }
+
+    .left-section h1{
+        font-size:42px;
+    }
+
+    .form-container{
+        padding:30px;
+    }
+}
+
+</style>
+
+<script>
+function validate(){
+
+    var x=document.forms["f1"]["username"].value;
+    var y=document.forms["f1"]["password"].value;
+    var c=document.forms["f1"]["contact"].value;
+    var e=document.forms["f1"]["email"].value;
+    var a=document.forms["f1"]["address"].value;
+
+    if(x==""){
+        alert("Enter Username");
+        document.f1.username.focus();
+        return false;
+    }
+
+    if(y==""){
+        alert("Enter Password");
+        document.f1.password.focus();
+        return false;
+    }
+
+    if(c==""){
+        alert("Enter Contact Number");
+        document.f1.contact.focus();
+        return false;
+    }
+
+    if(isNaN(c)){
+        alert("Enter Valid Contact Number");
+        document.f1.contact.focus();
+        return false;
+    }
+
+    if(e==""){
+        alert("Enter Email ID");
+        document.f1.email.focus();
+        return false;
+    }
+
+    var filter = /^([a-zA-Z0-9_\.\-])+\@(gmail+\.)+(com)+$/;
+
+    if (!filter.test(e)) {
+        alert('Enter valid Gmail address');
+        document.f1.email.focus();
+        return false;
+    }
+
+    if(a==""){
+        alert("Enter Address");
+        document.f1.address.focus();
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Incident Response Automation
+        </div>
+
+        <div class="menu">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'UserLogin' %}">User Login</a>
+            <a href="{% url 'Register' %}">Register</a>
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="left-section">
+
+            <h1>
+                Advanced <span>Cyber Security</span><br>
+                Incident Response System
+            </h1>
+
+            <p>
+                Secure your digital infrastructure with intelligent incident response automation.
+                Detect threats instantly, monitor suspicious activities, and protect critical
+                systems using advanced cyber security technologies and real-time analytics.
+            </p>
+
+            <div class="cyber-box">
+
+                <div class="box">
+                    <h3>24/7</h3>
+                    <p>Real-time security monitoring & attack prevention.</p>
+                </div>
+
+                <div class="box">
+                    <h3>AI</h3>
+                    <p>Smart threat detection with intelligent automation.</p>
+                </div>
+
+                <div class="box">
+                    <h3>100%</h3>
+                    <p>Secure cloud-based incident management platform.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- REGISTER FORM -->
+
+        <div class="right-section">
+
+            <div class="form-container">
+
+                <h2>Create Account</h2>
+
+                <div class="message">
+                    {{ data|safe }}
+                </div>
+
+                <form name="f1"
+                      method="post"
+                      action="{% url 'RegisterAction' %}"
+                      onsubmit="return validate()">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text"
+                               name="username"
+                               placeholder="Enter Username">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password"
+                               name="password"
+                               placeholder="Enter Password">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Contact Number</label>
+                        <input type="text"
+                               name="contact"
+                               placeholder="Enter Contact Number">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email ID</label>
+                        <input type="text"
+                               name="email"
+                               placeholder="Enter Email ID">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Address</label>
+                        <input type="text"
+                               name="address"
+                               placeholder="Enter Address">
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Register Now
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Upload Network Logs - Incident Response Automation</title>
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)),
+    url("https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1920&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:100%;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:22px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    color:#00f7ff;
+    font-size:30px;
+    font-weight:700;
+    text-shadow:0px 0px 12px rgba(0,247,255,0.5);
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    transition:0.4s;
+    position:relative;
+}
+
+.menu a:hover{
+    color:#00f7ff;
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#00f7ff;
+    transition:0.4s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    width:100%;
+    min-height:88vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 80px;
+    gap:50px;
+}
+
+/* LEFT SECTION */
+
+.left-section{
+    width:55%;
+}
+
+.left-section h1{
+    font-size:64px;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.left-section h1 span{
+    color:#00f7ff;
+}
+
+.left-section p{
+    font-size:18px;
+    line-height:1.9;
+    color:#d1d5db;
+    margin-bottom:35px;
+}
+
+.info-boxes{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    width:180px;
+    padding:20px;
+    background:rgba(255,255,255,0.06);
+    border-radius:18px;
+    border:1px solid rgba(0,247,255,0.18);
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+    box-shadow:0px 0px 18px rgba(0,247,255,0.25);
+}
+
+.box h3{
+    color:#00f7ff;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.box p{
+    font-size:14px;
+    line-height:1.6;
+    color:#d1d5db;
+}
+
+/* RIGHT SECTION */
+
+.right-section{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.upload-box{
+    width:100%;
+    max-width:450px;
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:45px;
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    box-shadow:0px 0px 30px rgba(0,0,0,0.35);
+}
+
+.upload-box h2{
+    text-align:center;
+    color:#00f7ff;
+    font-size:34px;
+    margin-bottom:30px;
+}
+
+.message{
+    text-align:center;
+    color:#00ff95;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.input-group{
+    margin-bottom:25px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:10px;
+    color:white;
+    font-size:15px;
+}
+
+.input-group input[type=file]{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.08);
+    color:white;
+    cursor:pointer;
+}
+
+.input-group input[type=file]::file-selector-button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:#00f7ff;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-right:15px;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00f7ff,#007cf0);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0px 0px 20px rgba(0,247,255,0.45);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .left-section,
+    .right-section{
+        width:100%;
+    }
+
+    .info-boxes{
+        justify-content:center;
+    }
+
+    .left-section h1{
+        font-size:48px;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        padding:20px;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:40px 20px;
+    }
+
+    .left-section h1{
+        font-size:38px;
+    }
+
+    .upload-box{
+        padding:30px;
+    }
+}
+
+</style>
+
+<script>
+
+function validate(){
+
+    var x=document.forms["f1"]["t1"].value;
+
+    if(x == null || x==""){
+
+        alert("Please upload network traffic log data");
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Incident Response Automation
+        </div>
+
+        <div class="menu">
+
+            <a href="{% url 'DetectionAnalysis' %}">
+                Detection Analysis
+            </a>
+
+            <a href="{% url 'AlertAnalysis' %}">
+                Alert Analysis
+            </a>
+
+            <a href="{% url 'index' %}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="left-section">
+
+            <h1>
+                Upload <span>Network Traffic Logs</span>
+            </h1>
+
+            <p>
+                Securely upload collected network traffic logs for advanced
+                cyber security analysis, incident detection, and automated
+                threat intelligence processing.
+            </p>
+
+            <div class="info-boxes">
+
+                <div class="box">
+                    <h3>AI Detection</h3>
+
+                    <p>
+                        Analyze suspicious network traffic using intelligent
+                        machine learning models.
+                    </p>
+                </div>
+
+                <div class="box">
+                    <h3>Real-Time</h3>
+
+                    <p>
+                        Detect abnormal activities and monitor incidents instantly.
+                    </p>
+                </div>
+
+                <div class="box">
+                    <h3>Secure Logs</h3>
+
+                    <p>
+                        Upload and process network log data with secure protection.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT CONTENT -->
+
+        <div class="right-section">
+
+            <div class="upload-box">
+
+                <h2>Upload Log File</h2>
+
+                <div class="message">
+                    {{ data }}
+                </div>
+
+                <form name="f1"
+                      method="post"
+                      action="{% url 'AnalyzeTrafficAction' %}"
+                      enctype="multipart/form-data"
+                      onsubmit="return validate()">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+
+                        <label>Select Network Log File</label>
+
+                        <input type="file" name="t1">
+
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Analyze Traffic
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
